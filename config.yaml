@@ -1,0 +1,63 @@
+# -----------------------------
+# 1. FILE & DIRECTORY PATHS
+# -----------------------------
+paths:
+  data_dir: "data/"
+  output_dir: "outputs/"
+  model_dir: "outputs/models/"
+  embedding_dir: "outputs/embeddings/"
+  results_dir: "outputs/results/"
+  
+  # Final processed data files
+  dataframe_path: "outputs/processed_data.csv"
+  embeddings_path: "outputs/embeddings/embeddings.npy"
+  graph_path: "outputs/graph_data.pt" # PyTorch Geometric data object
+  model_path: "outputs/models/gnn_model.pt"
+
+# -----------------------------
+# 2. DATASET PARAMETERS
+# -----------------------------
+dataset:
+  languages:
+    - "gujarati"
+    - "marathi"
+    - "hindi"
+    - "telugu"
+  labels:
+    real: 0
+    fake: 1
+
+# -----------------------------
+# 3. EMBEDDING & GRAPH PARAMETERS
+# -----------------------------
+embedding:
+  # This is a lightweight, high-performance multilingual model
+  model_name: "paraphrase-multilingual-MiniLM-L12-v2"
+  batch_size: 32 # How many texts to embed at once (CPU-friendly)
+  force_recompute: false # Set to true to re-generate embeddings even if file exists
+
+graph:
+  # We will create an edge between two nodes if their cosine
+  # similarity is above this threshold.
+  similarity_threshold: 0.995
+  force_recompute: true # Set to true to re-build graph even if file exists
+
+# -----------------------------
+# 4. GNN MODEL & TRAINING PARAMETERS
+# -----------------------------
+model:
+  type: "GraphSAGE" # Can also be "GCN"
+  hidden_channels: 128
+  out_channels: 64
+  # We'll calculate in_channels from the embedding dimension later
+
+training:
+  learning_rate: 0.005
+  weight_decay: 5.e-4
+  epochs: 150
+  
+  # How to split the nodes (articles) for training
+  split:
+    train: 0.7  # 70% of nodes for training
+    val: 0.15   # 15% for validation
+    test: 0.15  # 15% for testing

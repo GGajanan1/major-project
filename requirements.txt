@@ -1,0 +1,16 @@
+# For data handling and general utilities
+pandas
+numpy
+tqdm
+PyYAML
+nltk
+
+# For embeddings
+sentence-transformers
+
+# For ML evaluation and graph math
+scikit-learn
+
+# For plotting results
+matplotlib
+seaborn
