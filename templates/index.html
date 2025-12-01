@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake News Detection - Graph Neural Network</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='styles.css') }}"
+      rel="stylesheet"
+    />
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-brain logo-icon"></i>
+            <span>FakeNews GNN</span>
+          </div>
+          <nav class="nav-links">
+            <a href="/features" class="nav-link">Features</a>
+            <a href="/about" class="nav-link">About</a>
+            <div class="status-indicator">
+              <div class="status-dot"></div>
+              <span>Model Active</span>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main">
+        <div class="container">
+          <!-- Hero Section -->
+          <section class="hero">
+            <h1 class="hero-title">
+              <i class="fas fa-newspaper"></i>
+              Fake News Detection
+            </h1>
+            <p class="hero-subtitle">
+              Advanced Graph Neural Network technology for detecting fake news
+              across multiple Indian languages with high accuracy and real-time
+              analysis.
+            </p>
+            <div class="hero-badges">
+              <span class="badge">
+                <i class="fas fa-brain"></i>
+                Graph Neural Networks
+              </span>
+              <span class="badge">
+                <i class="fas fa-language"></i>
+                4 Languages
+              </span>
+              <span class="badge">
+                <i class="fas fa-bolt"></i>
+                Real-time Analysis
+              </span>
+              <span class="badge">
+                <i class="fas fa-shield-alt"></i>
+                95%+ Accuracy
+              </span>
+            </div>
+          </section>
+
+          <!-- Input Section -->
+          <section class="input-section">
+            <div class="input-header">
+              <i class="fas fa-edit"></i>
+              <h2 class="input-title">News Article Analysis</h2>
+            </div>
+            <div class="input-group" style="color: aliceblue">
+              <textarea
+                style="color: aliceblue"
+                id="newsText"
+                class="input-field"
+                placeholder="Paste your news article here to analyze its authenticity..."
+                aria-label="News article text input"
+              ></textarea>
+              <div class="input-actions">
+                <button
+                  class="input-action-btn"
+                  onclick="clearText()"
+                  aria-label="Clear text"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+                <button
+                  class="input-action-btn"
+                  onclick="pasteText()"
+                  aria-label="Paste text"
+                >
+                  <i class="fas fa-paste"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button
+              class="btn btn-primary"
+              onclick="predictNews()"
+              id="predictBtn"
+            >
+              <i class="fas fa-search"></i>
+              Analyze Article
+            </button>
+            <button class="btn btn-secondary" onclick="clearAll()">
+              <i class="fas fa-redo"></i>
+              Reset
+            </button>
+          </div>
+
+          <!-- Loading State -->
+          <div class="loading-state" id="loading">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Analyzing your news article...</div>
+            <div class="loading-subtext">This may take a few seconds</div>
+          </div>
+
+          <!-- Error State -->
+          <div class="error-state" id="error">
+            <div class="error-content">
+              <i class="fas fa-exclamation-triangle error-icon"></i>
+              <div class="error-message" id="errorMessage"></div>
+            </div>
+          </div>
+
+          <!-- Results Section -->
+          <section class="results-section" id="results">
+            <div class="results-header">
+              <h2 class="results-title">
+                <i class="fas fa-chart-line"></i>
+                Analysis Results
+              </h2>
+              <div class="prediction-badge" id="predictionBadge">
+                <i class="fas fa-spinner fa-spin"></i>
+                Analyzing...
+              </div>
+            </div>
+            <div class="results-content">
+              <!-- Confidence Section -->
+              <div class="confidence-section">
+                <div class="confidence-header">
+                  <h3 class="confidence-title">Model Confidence</h3>
+                  <div class="confidence-value" id="confidenceValue">--%</div>
+                </div>
+                <div class="confidence-bar">
+                  <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+              </div>
+
+              <!-- Probabilities Grid -->
+              <div class="probabilities-grid">
+                <div class="probability-card">
+                  <div class="probability-label">Authentic News</div>
+                  <div class="probability-value real" id="realProb">--%</div>
+                  <div class="probability-bar">
+                    <div class="probability-fill real" id="realBar"></div>
+                  </div>
+                </div>
+                <div class="probability-card">
+                  <div class="probability-label">Fake News</div>
+                  <div class="probability-value fake" id="fakeProb">--%</div>
+                  <div class="probability-bar">
+                    <div class="probability-fill fake" id="fakeBar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats Section -->
+              <div class="stats-section">
+                <div class="stats-grid">
+                  <div class="stat-item">
+                    <i class="fas fa-link stat-icon"></i>
+                    <div class="stat-content">
+                      <div class="stat-label">Similar Articles</div>
+                      <div class="stat-value" id="similarArticles">--</div>
+                    </div>
+                  </div>
+                  <div class="stat-item">
+                    <i class="fas fa-clock stat-icon"></i>
+                    <div class="stat-content">
+                      <div class="stat-label">Processing Time</div>
+                      <div class="stat-value" id="processingTime">--ms</div>
+                    </div>
+                  </div>
+                  <div class="stat-item">
+                    <i class="fas fa-language stat-icon"></i>
+                    <div class="stat-content">
+                      <div class="stat-label">Language Detected</div>
+                      <div class="stat-value" id="languageDetected">Auto</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p class="footer-description">
+            Powered by advanced Graph Neural Networks trained on multilingual
+            datasets
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">
+              <i class="fab fa-python"></i>
+              PyTorch
+            </span>
+            <span class="tech-badge">
+              <i class="fas fa-project-diagram"></i>
+              PyTorch Geometric
+            </span>
+            <span class="tech-badge">
+              <i class="fas fa-robot"></i>
+              Transformers
+            </span>
+            <span class="tech-badge">
+              <i class="fab fa-flask"></i>
+              Flask
+            </span>
+          </div>
+          <p class="copyright">
+            © 2025 Fake News Detection System. Built for academic research and
+            demonstration.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

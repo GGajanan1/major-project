@@ -14,3 +14,11 @@ scikit-learn
 # For plotting results
 matplotlib
 seaborn
+
+# For web interface
+flask
+flask-cors
+
+# For deep learning (PyTorch ecosystem)
+torch
+torch-geometric

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Fake News Detection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="/" class="logo">
+                    <i class="fas fa-brain logo-icon"></i>
+                    <span>FakeNews GNN</span>
+                </a>
+                <nav class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/features" class="nav-link">Features</a>
+                    <a href="/about" class="nav-link active">About</a>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Model Active</span>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Page Header -->
+                <section class="hero">
+                    <h1 class="hero-title">
+                        <i class="fas fa-info-circle"></i>
+                        About Our Technology
+                    </h1>
+                    <p class="hero-subtitle">
+                        Learn about the research, methodology, and innovation behind our state-of-the-art fake news detection system.
+                    </p>
+                </section>
+
+                <!-- Project Overview -->
+                <section class="overview-section">
+                    <div class="overview-content">
+                        <div class="overview-text">
+                            <h2>Revolutionizing Fake News Detection</h2>
+                            <p>
+                                Our fake news detection system represents a significant advancement in content verification technology.
+                                By leveraging the power of Graph Neural Networks (GNNs), we go beyond traditional text analysis
+                                to understand the complex relationships between news articles and their contextual authenticity.
+                            </p>
+                            <p>
+                                This project combines cutting-edge machine learning research with practical application,
+                                demonstrating how advanced AI techniques can combat misinformation in the digital age.
+                            </p>
+                        </div>
+                        <div class="overview-visual">
+                            <div class="tech-diagram">
+                                <div class="diagram-node input-node">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>News Article</span>
+                                </div>
+                                <div class="diagram-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="diagram-node process-node">
+                                    <i class="fas fa-brain"></i>
+                                    <span>GNN Processing</span>
+                                </div>
+                                <div class="diagram-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="diagram-node output-node">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Authenticity Score</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Research Methodology -->
+                <section class="methodology-section">
+                    <h2 class="section-title">Research Methodology</h2>
+                    <div class="methodology-grid">
+                        <div class="methodology-card">
+                            <div class="methodology-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Data Collection</h3>
+                            <p>
+                                Comprehensive dataset curation from multiple Indian language sources,
+                                ensuring balanced representation across Gujarati, Marathi, Hindi, and Telugu content.
+                            </p>
+                            <ul>
+                                <li>Multi-source data aggregation</li>
+                                <li>Language-specific preprocessing</li>
+                                <li>Quality assurance protocols</li>
+                                <li>Bias mitigation strategies</li>
+                            </ul>
+                        </div>
+
+                        <div class="methodology-card">
+                            <div class="methodology-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>Model Development</h3>
+                            <p>
+                                Advanced GNN architectures trained on graph-structured data,
+                                capturing semantic relationships between news articles.
+                            </p>
+                            <ul>
+                                <li>GraphSAGE & GCN implementation</li>
+                                <li>Similarity-based graph construction</li>
+                                <li>Multi-language embedding integration</li>
+                                <li>Hyperparameter optimization</li>
+                            </ul>
+                        </div>
+
+                        <div class="methodology-card">
+                            <div class="methodology-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Evaluation & Validation</h3>
+                            <p>
+                                Rigorous testing and validation using industry-standard metrics
+                                and cross-validation techniques.
+                            </p>
+                            <ul>
+                                <li>K-fold cross-validation</li>
+                                <li>Precision, Recall, F1-score analysis</li>
+                                <li>Confusion matrix evaluation</li>
+                                <li>Real-world performance testing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Technical Architecture -->
+                <section class="architecture-section">
+                    <h2 class="section-title">Technical Architecture</h2>
+                    <div class="architecture-diagram">
+                        <div class="architecture-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="layer-info">
+                                <h4>Frontend Layer</h4>
+                                <p>Responsive web interface with real-time visualization</p>
+                                <div class="tech-list">
+                                    <span class="tech-item">HTML5</span>
+                                    <span class="tech-item">CSS3</span>
+                                    <span class="tech-item">JavaScript</span>
+                                    <span class="tech-item">Flask</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="architecture-connector">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+
+                        <div class="architecture-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="layer-info">
+                                <h4>AI/ML Layer</h4>
+                                <p>Graph Neural Networks with multilingual processing</p>
+                                <div class="tech-list">
+                                    <span class="tech-item">PyTorch</span>
+                                    <span class="tech-item">PyTorch Geometric</span>
+                                    <span class="tech-item">Transformers</span>
+                                    <span class="tech-item">Sentence-BERT</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="architecture-connector">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+
+                        <div class="architecture-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="layer-info">
+                                <h4>Data Layer</h4>
+                                <p>Optimized storage and processing infrastructure</p>
+                                <div class="tech-list">
+                                    <span class="tech-item">NumPy</span>
+                                    <span class="tech-item">Pandas</span>
+                                    <span class="tech-item">Scikit-learn</span>
+                                    <span class="tech-item">SQLite</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Team & Acknowledgments -->
+                <section class="team-section">
+                    <h2 class="section-title">Project Information</h2>
+                    <div class="project-info">
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Academic Project</h3>
+                            <p>
+                                This system was developed as part of a major project in computer science,
+                                demonstrating the practical application of advanced machine learning techniques
+                                in addressing real-world problems.
+                            </p>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3>Open Source</h3>
+                            <p>
+                                Built with open-source technologies and frameworks,
+                                promoting transparency and collaboration in AI research and development.
+                            </p>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <h3>Research-Driven</h3>
+                            <p>
+                                Grounded in cutting-edge research from the fields of graph neural networks,
+                                natural language processing, and misinformation detection.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Future Directions -->
+                <section class="future-section">
+                    <h2 class="section-title">Future Enhancements</h2>
+                    <div class="future-grid">
+                        <div class="future-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <h4>Scalability Improvements</h4>
+                            <p>Larger datasets, distributed training, and cloud deployment capabilities.</p>
+                        </div>
+                        <div class="future-item">
+                            <i class="fas fa-language"></i>
+                            <h4>Extended Language Support</h4>
+                            <p>Additional Indian languages and international language coverage.</p>
+                        </div>
+                        <div class="future-item">
+                            <i class="fas fa-network-wired"></i>
+                            <h4>Advanced Graph Features</h4>
+                            <p>Temporal graphs, multi-modal inputs, and enhanced relationship modeling.</p>
+                        </div>
+                        <div class="future-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Mobile Applications</h4>
+                            <p>Native mobile apps and API integrations for broader accessibility.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact & Demo CTA -->
+                <section class="contact-section">
+                    <div class="contact-content">
+                        <h2>Experience the Technology</h2>
+                        <p>
+                            Ready to see our Graph Neural Network in action? Try the interactive demo
+                            and explore the future of fake news detection.
+                        </p>
+                        <div class="contact-actions">
+                            <a href="/" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                Try Demo
+                            </a>
+                            <a href="/features" class="btn btn-secondary">
+                                <i class="fas fa-info"></i>
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-description">
+                    Powered by advanced Graph Neural Networks trained on multilingual datasets
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-badge">
+                        <i class="fab fa-python"></i>
+                        PyTorch
+                    </span>
+                    <span class="tech-badge">
+                        <i class="fas fa-project-diagram"></i>
+                        PyTorch Geometric
+                    </span>
+                    <span class="tech-badge">
+                        <i class="fas fa-robot"></i>
+                        Transformers
+                    </span>
+                    <span class="tech-badge">
+                        <i class="fab fa-flask"></i>
+                        Flask
+                    </span>
+                </div>
+                <p class="copyright">
+                    © 2025 Fake News Detection System. Built for academic research and demonstration.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <style>
+        .overview-section {
+            margin-bottom: 4rem;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .overview-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-text p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .tech-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+        }
+
+        .diagram-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .input-node {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .process-node {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .output-node {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .diagram-node i {
+            font-size: 1.5rem;
+        }
+
+        .diagram-node span {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .diagram-arrow {
+            color: var(--text-secondary);
+        }
+
+        .methodology-section {
+            margin-bottom: 4rem;
+        }
+
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .methodology-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .methodology-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .methodology-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .methodology-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .methodology-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .methodology-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .methodology-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .methodology-card li:last-child {
+            border-bottom: none;
+        }
+
+        .architecture-section {
+            margin-bottom: 4rem;
+        }
+
+        .architecture-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem;
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-layer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .layer-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .layer-info h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .layer-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .architecture-connector {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .team-section {
+            margin-bottom: 4rem;
+        }
+
+        .project-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .future-section {
+            margin-bottom: 4rem;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .future-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--surface-color);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .future-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-top: 0.25rem;
+        }
+
+        .future-item h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .future-item p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .contact-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-content p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .overview-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .methodology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .architecture-diagram {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .architecture-connector {
+                transform: rotate(90deg);
+            }
+
+            .project-info {
+                grid-template-columns: 1fr;
+            }
+
+            .future-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+</html>
